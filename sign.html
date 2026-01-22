@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeGenius - Sign Up</title>
+
+<style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #e0e0e0;
+    }
+
+    .container {
+        width: 380px;
+        background: #fff;
+        border-radius: 35px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* --- HEADER DYNAMIQUE (Taille Exacte) --- */
+    .header {
+        height: 280px; /* Plus haut pour accueillir le grand G */
+        background: #6a2bbf;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Formes oblongues avec ombres pour le relief */
+    .shape {
+         position:absolute;
+        width:200px;
+        height:70px;
+        background:#c04ae2;
+        border-radius:40px;
+        transform:rotate(-25deg);
+        opacity:0.9;
+    }
+
+    .s1{ top:40px; left:-50px; }
+    .s2{ top:150px; right:-70px; }
+    .s3{ top:300px; left:-60px; }
+    .s4{ bottom:80px; right:-80px; }
+    /* Effet de l'ombre grise sur le G (comme sur la photo) */
+    .g-shadow {
+        position: absolute;
+        width: 55px;
+        height: 70px;
+        background: #dcdcdc; /* La partie grise du logo */
+        bottom: 15px;
+        right: 15px;
+        z-index: -1;
+        border-radius: 5px;
+    }
+
+    /* Courbe décorative en bas du header */
+    .header-curve {
+        position: absolute;
+        bottom: -5px;
+        width: 120%;
+        height: 60px;
+        background: #8e44ad; /* Couleur de transition */
+        border-radius: 50% 50% 0 0;
+        z-index: 5;
+        opacity: 0.6;
+    }
+
+    .header-curve-white {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 40px;
+        background: white;
+        border-radius: 50% 50% 0 0;
+        z-index: 6;
+    }
+
+    /* --- CONTENT --- */
+    .content {
+padding: 25px 35px 10px 35px; /* Réduit de 25px à 10px en bas */
+        text-align: center;
+    }
+
+    .brand-name {
+        color: #6a2bbf;
+        font-size: 32px;
+        margin-bottom: 25px;
+        font-weight: 500;
+        letter-spacing: -1px;
+    }
+
+    .input-group { margin-bottom: 18px; position: relative; }
+
+    input:not([type="checkbox"]) {
+        width: 100%;
+        padding: 15px 25px;
+        border-radius: 35px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 16px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .eye {
+        position: absolute;
+        right: 20px; top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        opacity: 0.5;
+    }
+
+    .terms {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: #333;
+        margin: 15px 0;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 35px;
+        background: #6a2bbf;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(106, 43, 191, 0.4);
+    }
+
+    /* Logo Université Yaoundé 1 */
+    .uni-footer {
+        margin-top: 30px;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 20px;
+    }
+
+    .uni-logo {
+        width: 60px; /* Taille exacte demandée */
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    .social-label { font-size: 12px; color: #888; }
+
+    #error-msg {
+        position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+        background: #e74c3c; color: white; padding: 12px 25px;
+        border-radius: 30px; font-size: 14px; display: none; z-index: 100;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        
+        <div class="logo-container">
+            <div class="g-main"></div>
+            <div class="g-shadow"></div>
+        </div>
+
+        <div class="header-curve"></div>
+        <div class="header-curve-white"></div>
+    </div>
+
+    <div class="content">
+        <h2 class="brand-name">GradeGenius</h2>
+
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Username">
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="role" placeholder="Role">
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password">
+            <span class="eye" id="togglePwd">👁️</span>
+        </div>
+
+        <div class="terms">
+            <input type="checkbox" id="agree">
+            <label for="agree" style="margin-left:8px;">I agree to the terms and conditions</label>
+        </div>
+
+        <button class="btn" id="signUpBtn">Sign Up</button>
+        <div class="uni-footer">
+<img src="uy1.JPG" alt="Université de Yaoundé 1 logo" style="width: 100%; height: auto;">
+            <p class="social-label">Log in with your university account</p>
+        </div>
+    </div>
+</div>
+
+<div id="error-msg">Veuillez accepter les conditions !</div>
+
+<script>
+    const pwdInput = document.getElementById('password');
+    const toggle = document.getElementById('togglePwd');
+    
+    toggle.addEventListener('click', () => {
+        const type = pwdInput.type === 'password' ? 'text' : 'password';
+        pwdInput.type = type;
+        toggle.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    document.getElementById('signUpBtn').addEventListener('click', () => {
+        if(!document.getElementById('agree').checked){
+            const error = document.getElementById('error-msg');
+            error.style.display = "block";
+            setTimeout(() => { error.style.display = "none"; }, 3500);
+        } else {
+            alert("Compte créé avec succès !");
+        }
+    });
+</script>
+
+</body>
+</html>
